@@ -39,7 +39,7 @@
     }
     </script>
     <link rel="preload" href="fonts/lora-latin.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="icon" type="image/webp" href="images/my-notion-face-transparent.webp" />
+    <link rel="icon" type="image/webp" href="images/my-notion-face-transparent.webp?v=2" />
     <style>
         @font-face {
             font-family: "Lora";
@@ -67,7 +67,6 @@
 
         body[data-theme="light"] nav a { color: #7a6848; }
         body[data-theme="light"] nav a:hover { color: #6b4f2a; }
-        body[data-theme="light"] .hero img { border-color: #d5c7a3; }
         body[data-theme="light"] .hero-text h1 { color: #2f2417; }
         body[data-theme="light"] .hero-text p { color: #5a4b33; }
         body[data-theme="light"] .hero-links a { color: #5a4b33; }
@@ -168,12 +167,19 @@
             margin-bottom: 32px;
         }
 
-        .hero img {
+        .hero picture {
+            flex: none;
             width: 120px;
-            height: 130px;
-            object-fit: cover;
-            border-radius: 8px;
-            border: 1px solid #404040;
+            aspect-ratio: 1;
+            overflow: hidden;
+            border-radius: 50%;
+        }
+
+        .hero img {
+            display: block;
+            width: 100%;
+            height: 100%;
+            transform: scale(1.11);
         }
 
         .hero-text h1 {
@@ -444,9 +450,8 @@
             .hero {
                 flex-direction: column;
             }
-            .hero img {
+            .hero picture {
                 width: 100px;
-                height: 110px;
             }
         }
     </style>
@@ -467,7 +472,7 @@
                     srcset="images/profile_picture-256.webp 256w, images/profile_picture.webp 640w"
                     sizes="(max-width: 500px) 100px, 120px"
                     type="image/webp">
-                <img src="images/profile_picture.jpeg" alt="Alwin Rajkumar" width="120" height="130" fetchpriority="high" decoding="async" />
+                <img src="images/profile_picture.jpeg" alt="Alwin Rajkumar" width="120" height="120" fetchpriority="high" decoding="async" />
             </picture>
             <div class="hero-text">
                 <h1>Alwin Rajkumar</h1>
